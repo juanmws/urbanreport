@@ -9,5 +9,5 @@ module.exports = function errorHandler(err, req, res, next) {
   }
   const status = err.statusCode || 500;
   if (status >= 500) console.error(err);
-  res.status(status).json({ error: err.message || 'Error interno del servidor' });
+  res.status(status).json({ error: status < 500 && err.message ? err.message : 'Error interno del servidor' });
 };

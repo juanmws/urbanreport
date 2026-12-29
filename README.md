@@ -10,7 +10,7 @@ Proyecto semestral de Desarrollo de Software VI, Universidad Tecnológica de Pan
 - Creación de reportes con foto, coordenadas GPS y dirección de referencia opcional.
 - Lista de reportes con filtros por tipo, estado y autor.
 - Detalle con mapa e historial de cambios de estado.
-- Edición y eliminación de reportes propios mientras estén pendientes.
+- Edición y eliminación de reportes por su autor o por el administrador.
 - Cambio de estado por parte del administrador.
 - Puntos por participación y ranking de los 10 primeros ciudadanos.
 
@@ -18,7 +18,7 @@ Proyecto semestral de Desarrollo de Software VI, Universidad Tecnológica de Pan
 
 - Crear un reporte suma 10 puntos.
 - Cuando un reporte se resuelve, su autor recibe 25 puntos.
-- Eliminar un reporte pendiente resta 10 puntos, sin bajar de cero.
+- Eliminar un reporte resta 10 puntos a su autor, sin bajar de cero.
 - El estado solo avanza: pendiente, en proceso, resuelto.
 - Solo el administrador cambia estados.
 
@@ -115,8 +115,8 @@ Salvo el registro, el inicio de sesión y la comprobación de estado, todas las 
 | GET | `/api/reports` | Listar reportes |
 | POST | `/api/reports` | Crear un reporte |
 | GET | `/api/reports/:id` | Ver un reporte |
-| PUT | `/api/reports/:id` | Editar un reporte propio pendiente |
-| DELETE | `/api/reports/:id` | Eliminar un reporte propio pendiente |
+| PUT | `/api/reports/:id` | Editar un reporte (autor o administrador) |
+| DELETE | `/api/reports/:id` | Eliminar un reporte (autor o administrador) |
 | PATCH | `/api/reports/:id/status` | Cambiar el estado (administrador) |
 | GET | `/api/users/me` | Ver el perfil propio |
 | GET | `/api/users/ranking` | Ver el ranking |
